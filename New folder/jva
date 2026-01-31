@@ -1,0 +1,24 @@
+const queueData = [
+    { id: 1, name: "งานออกแบบโลโก้", status: "รอ" },
+    { id: 2, name: "พัฒนาเว็บไซต์", status: "กำลังทำ" },
+    { id: 3, name: "แก้ไขบั๊กระบบ", status: "เสร็จแล้ว" }
+];
+
+const table = document.getElementById("queueTable");
+
+queueData.forEach(item => {
+    const row = document.createElement("tr");
+
+    let statusClass = "";
+    if (item.status === "รอ") statusClass = "status-wait";
+    if (item.status === "กำลังทำ") statusClass = "status-doing";
+    if (item.status === "เสร็จแล้ว") statusClass = "status-done";
+
+    row.innerHTML = `
+        <td>${item.id}</td>
+        <td>${item.name}</td>
+        <td class="${statusClass}">${item.status}</td>
+    `;
+
+    table.appendChild(row);
+});
